@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple and elegant to-do list to organize your day.">
+  <title>Daily Tasks | To-Do List</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Daily Tasks home">
+        <span class="brand-mark" aria-hidden="true">✓</span>
+        <span>daily<span class="brand-light">tasks</span></span>
+      </a>
+      <span class="top-note">A little progress every day.</span>
+    </header>
+
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow">YOUR PERSONAL SPACE</p>
+      <h1 id="page-title">Make today <span>count.</span></h1>
+      <p class="hero-copy">One task at a time. Keep your focus, celebrate your progress.</p>
+    </section>
+
+    <section class="todo-card" aria-label="To-do list">
+      <div class="card-heading">
+        <div>
+          <p class="section-kicker">MY CHECKLIST</p>
+          <h2>Things to do</h2>
+        </div>
+        <div class="date-chip" id="today-date" aria-label="Today's date"></div>
+      </div>
+
+      <form class="task-form" id="task-form">
+        <label class="sr-only" for="task-input">Enter a task</label>
+        <input id="task-input" name="task" type="text" maxlength="120"
+               placeholder="What needs to get done?" autocomplete="off" required>
+        <button class="add-button" type="submit"><span aria-hidden="true">＋</span> Add task</button>
+      </form>
+      <p class="form-hint" id="form-hint">Press Enter or select Add task to add it to your list.</p>
+
+      <div class="progress-area">
+        <div class="progress-labels">
+          <span id="progress-summary">Your progress</span>
+          <span id="progress-percent">0%</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Tasks completed"
+             aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="list-toolbar">
+        <div class="filter-group" role="group" aria-label="Filter tasks">
+          <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-button" type="button" data-filter="active" aria-pressed="false">Active</button>
+          <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">Completed</button>
+        </div>
+        <span class="task-count" id="task-count">0 tasks</span>
+      </div>
+
+      <ul class="task-list" id="task-list" aria-live="polite" aria-relevant="additions removals text"></ul>
+      <div class="empty-state" id="empty-state">
+        <div class="empty-icon" aria-hidden="true">✦</div>
+        <h3 id="empty-title">Your list is clear.</h3>
+        <p id="empty-copy">Add a task above and make a start.</p>
+      </div>
+
+      <footer class="card-footer">
+        <span id="remaining-count">You're all caught up.</span>
+        <button type="button" class="clear-button" id="clear-completed">Clear completed</button>
+      </footer>
+    </section>
+
+    <p class="page-footer">Built for better days <span aria-hidden="true">✦</span></p>
+  </main>
+</body>
+</html>
